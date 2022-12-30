@@ -1,4 +1,5 @@
-### summary Software Construction Toolkit Examples
+summary Software Construction Toolkit Examples
+===
 
 Examples of how to implement common tasks in .scons files.
 
@@ -76,7 +77,7 @@ This extends the previous example to include multiple platforms.
 
 Since the number of build environments is starting to grow, it is more
 convenient to make a list of build environments and append to it rather than
-constructing the list explicitly in the call to !BuildEnvironments().
+constructing the list explicitly in the call to **BuildEnvironments()**.
 ```
 # main.scons for hello, world
 # Copyright 2008 Google Inc. All Rights Reserved.
@@ -137,10 +138,10 @@ build_environments.append(linux_opt_env)
 # Process the build environments
 BuildEnvironments(build_environments)
 ```
-Note that both windows_dbg_env and linux_dbg_env have $BUILD_TYPE='dbg' and are in the default $BUILD_GROUPS.  
+Note that both windows_dbg_env and linux_dbg_env have **$BUILD_TYPE='dbg'** and are in the default **$BUILD_GROUPS**.  
 
 This works because !BuildEnvironments() only looks at environments which match the current host platform. 
-So on Windows, typing 'hammer' will build windows_dbg_env, and on Linux, typing 'hammer' will build linux_dbg_env.
+So on Windows, typing **'hammer'** will build windows_dbg_env, and on Linux, typing **'hammer'** will build linux_dbg_env.
 
 ### Add code coverage build
 
@@ -154,8 +155,8 @@ environment_list.append(windows_opt_env.Clone(
     tools = ['code_coverage']
 ))
 ```
-This adds a 'coverage' target which will run all the unit tests and produce a
-coverage file $COVERAGE_OUTPUT_FILE.  To run coverage in this above example:
+This adds a **'coverage'** target which will run all the unit tests and produce a
+coverage file **$COVERAGE_OUTPUT_FILE**.  To run coverage in this above example:
 ```
 hammer --mode=opt-coverage coverage
 ```
@@ -214,14 +215,14 @@ inputs = [
 ]
 env.ComponentLibrary('my_shared_lib', inputs, COMPONENT_STATIC=False)
 ```
-Programs which link against 'my_shared_lib' will automatically copy the resulting shared library to their output directory.
+Programs which link against **'my_shared_lib'** will automatically copy the resulting shared library to their output directory.
 
 ---
 ### Build an output DLL
 
-If you are building a library which is not linked by any program (for example, a browser plugin), use $COMPONENT_LIBRARY_PUBLISH to let hammer it should be treated like a program (that is, it should replicate itself and any resources and/or libraries it uses to $STAGING_DIR).
+If you are building a library which is not linked by any program (for example, a browser plugin), use **$COMPONENT_LIBRARY_PUBLISH** to let hammer it should be treated like a program (that is, it should replicate itself and any resources and/or libraries it uses to $STAGING_DIR).
 
-You can also clear $COMPONENT_LIBRARY_LINK_SUFFIXES so that hammer doesn't attempt to publish the
+You can also clear **$COMPONENT_LIBRARY_LINK_SUFFIXES** so that hammer doesn't attempt to publish the
 library to $LIB_DIR for other programs to link against.
 ```
 env.ComponentLibrary('some_plugin', 'foo.cc', COMPONENT_STATIC=False,
@@ -239,22 +240,22 @@ env.ComponentLibrary('some_plugin', 'foo.cc', COMPONENT_STATIC=False,
 ### Build a program
 
 The following code builds a program (application).
-{{{
+```
 inputs = [
     'a.cc',
     'b.cc',
     'c.cc',
 ]
 env.ComponentProgram('my_program', inputs)
-}}}
-You can build this library at the command line using 'hammer my_program'.
+```
+You can build this library at the command line using **'hammer my_program'**.
 
-<wiki:comment> ------------------------------------------------ </wiki:comment>
-== Specify different input files based on platform ==
+---
+### Specify different input files based on platform
 
 The following example shows building a program where the list of input files
 differs based on the platform.
-{{{
+```
 # Inputs for all platforms
 inputs = [
     'a.cc',
@@ -269,13 +270,13 @@ if env.Bit('linux'):
   inputs += ['linux_only.cc']
 
 env.ComponentProgram('my_program', inputs)
-}}}
+```
 
-<wiki:comment> ------------------------------------------------ </wiki:comment>
-== Add windows resources to a target ==
+---
+### Add windows resources to a target
 
 This example shows compiling windows resources into a program.
-{{{
+```
 # Inputs for all platforms
 inputs = [
     'a.cc',
@@ -287,13 +288,13 @@ if env.Bit('windows'):
   inputs += env.RES('my_resources.rc')
 
 env.ComponentProgram('my_program', inputs)
-}}}
+```
 
-<wiki:comment> ------------------------------------------------ </wiki:comment>
-== Build a test program ==
+---
+### Build a test program
 
 This example shows a test for the foo library.
-{{{
+```
 # Inputs for all platforms
 inputs = [
     'foo_test.cc',
@@ -301,12 +302,12 @@ inputs = [
 
 env.Append(LIBS=['foo'])
 env.ComponentTestProgram('foo_test', inputs)
-}}}
-Note that typing 'hammer run_foo_test' will build _and_ run the test.
+```
+Note that typing **'hammer run_foo_test'** will build _and_ run the test.
 
 Here's another example which will copy a.jpg to the test directory before
 running the test:
-{{{
+'''
 # Inputs for all platforms
 inputs = [
     'foo_test.cc',
@@ -315,7 +316,7 @@ inputs = [
 env.Append(LIBS=['foo'])
 env.ComponentTestProgram('foo_test', inputs)
 env.Publish('foo_test', 'test_input', 'a.jpg')
-}}}
+'''
 
 <wiki:comment> ------------------------------------------------ </wiki:comment>
 == Set the size for a test program ==
